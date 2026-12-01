@@ -86,3 +86,13 @@ requirements.txt  dependências
 .streamlit/       tema e modelo de secrets
 run_dashboard.bat instala e abre localmente
 ```
+## Login (mesmo padrão do Dashboard de Compras)
+
+O dashboard pede usuário e senha (`login.py` + `auth.py` + `acessos.py`, os
+mesmos do dashboard-suplly). Usuários e senhas são os mesmos do Compras:
+
+- **Streamlit Cloud:** `usuarios.xlsx` do repositório privado `biocazdev/Dash-GPE`,
+  lido com o segredo `API_TOKEN` (o mesmo usado no dashboard-suplly). Os logins
+  ficam registrados em `acessos.xlsx` (rastreabilidade do portal).
+- **Local / rede:** `usuarios.xlsx` nesta pasta (cópia do C:\LDO\COMPRAS).
+  `usuarios.xlsx` e `acessos.xlsx` estão no `.gitignore` e não vão para o GitHub.

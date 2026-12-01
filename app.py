@@ -23,6 +23,7 @@ import streamlit as st
 
 import alocacao
 import db
+import login
 
 pd.set_option("styler.render.max_elements", 5_000_000)  # tabela de detalhe pode ser grande
 
@@ -248,6 +249,8 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+login.exigir_login(LOGO_PATH)  # mesmo login do Dashboard de Compras
+
 # ---------------------------------------------------------------------------
 # Sidebar - periodo
 # ---------------------------------------------------------------------------
@@ -343,6 +346,8 @@ with st.sidebar:
     with st.expander("Detalhes da conexão"):
         for k, v in db.connection_summary().items():
             st.caption(f"**{k}:** {v}")
+    st.divider()
+    login.botao_sair()
 
 
 def aplicar_filtros(df: pd.DataFrame) -> pd.DataFrame:
